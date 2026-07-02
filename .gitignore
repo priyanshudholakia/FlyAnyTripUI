@@ -1,0 +1,4 @@
+/node_modules
+.env
+OPTIMIZATION_GUIDE.md
+/dist
