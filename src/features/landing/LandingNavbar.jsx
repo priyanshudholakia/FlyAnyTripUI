@@ -101,21 +101,17 @@ const AuthModal = ({ isOpen, onClose, type = 'personal' }) => {
 };
 
 /* ── Stacked Logo ── */
-export const FlyAnyTripLogo = ({ dark = false }) => {
-  const textColor = dark ? '#1a1a1a' : '#1a1a1a';
+export const FlyAnyTripLogo = ({ dark = false, size = 'md' }) => {
+  const heights = { sm: 32, md: 44, lg: 56 };
+  const h = heights[size] || heights.md;
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none', fontFamily: "'Poppins', sans-serif" }}>
-      <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1, alignItems: 'flex-start' }}>
-        {/* small red airplane above "fly" */}
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="#E53935" style={{ marginBottom: 1 }}>
-          <path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>
-        </svg>
-        <span style={{ fontSize: 17, fontWeight: 800, color: textColor, letterSpacing: '-0.02em', lineHeight: 1 }}>fly</span>
-        <div style={{ lineHeight: 1 }}>
-          <span style={{ fontSize: 17, fontWeight: 800, color: '#E53935', letterSpacing: '-0.02em' }}>any</span>
-          <span style={{ fontSize: 17, fontWeight: 800, color: textColor, letterSpacing: '-0.02em' }}>trip</span>
-        </div>
-      </div>
+    <div style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+      <img
+        src="/logos/logo.png"
+        alt="FlyAnyTrip"
+        style={{ height: h, width: 'auto', objectFit: 'contain', display: 'block' }}
+        onError={(e) => { e.target.onerror = null; e.target.src = 'https://placehold.co/160x44/ffffff/0f172a?text=FlyAnyTrip'; }}
+      />
     </div>
   );
 };
