@@ -174,6 +174,7 @@ const LandingHero = () => {
         }
         .booking-field-btn:hover { border-color: rgba(229,57,53,0.35) !important; }
         .cat-icon-btn:hover { background: rgba(255,255,255,0.18) !important; }
+
       `}</style>
 
       {/*
@@ -188,7 +189,7 @@ const LandingHero = () => {
         style={{
           position: 'relative',
           width: '100%',
-          minHeight: '100vh',
+          height: '100vh',          /* Lock to exactly the viewport — nothing peeks below the fold */
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
@@ -199,25 +200,59 @@ const LandingHero = () => {
         {/* ── Background Video (overflow:hidden only on this inner wrapper) ── */}
         <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', zIndex: 0 }}>
           <video
-            src="/final-video.mp4"
             autoPlay
             muted
+            loop
             playsInline
             style={{
               width: '100%',
               height: '100%',
               objectFit: 'cover',
               objectPosition: 'center 20%', /* Shows the upper sky & cruising plane clearly */
-              filter: 'contrast(1.08) saturate(1.15) brightness(1.02)', /* HDR/HD visual quality & vibrancy boost */
-              transform: 'translateZ(0)', /* GPU hardware acceleration for ultra smooth 60fps HD rendering */
+              filter: 'contrast(1.08) saturate(1.15) brightness(1.02)',
+              transform: 'translateZ(0)',
             }}
-          />
-          {/* Extremely subtle contrast overlay so sea/clouds/airplane shine through in crystal HD clarity */}
+          >
+            {/* WebM (VP9, no audio) — ~429 KB, served to all modern browsers */}
+            <source src="/hero-bg.webm" type="video/webm" />
+            {/* MP4 (H.264, no audio) — ~2.5 MB, fallback for older browsers */}
+            <source src="/hero-bg.mp4" type="video/mp4" />
+          </video>
+          {/* Subtle dark vignette overlay — keeps text readable */}
           <div style={{
             position: 'absolute', inset: 0,
-            background: 'linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.00) 25%, rgba(0,0,0,0.00) 80%, rgba(0,0,0,0.20) 100%)',
+            background: 'linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.00) 25%, rgba(0,0,0,0.00) 78%, rgba(0,0,0,0.22) 100%)',
             pointerEvents: 'none',
           }} />
+          {/* ── Gemini watermark cover: FlyAnyTrip branded bottom-right badge ── */}
+          <div style={{
+            position: 'absolute',
+            bottom: 0,
+            right: 0,
+            width: 220,
+            height: 70,
+            background: 'linear-gradient(135deg, rgba(229,57,53,0.92) 0%, rgba(180,20,20,0.96) 100%)',
+            backdropFilter: 'blur(12px)',
+            WebkitBackdropFilter: 'blur(12px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 8,
+            borderTopLeftRadius: 18,
+            boxShadow: '-4px -4px 24px rgba(229,57,53,0.35)',
+            pointerEvents: 'none',
+            zIndex: 5,
+          }}>
+            {/* Plane icon */}
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="white" style={{ flexShrink: 0 }}>
+              <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+            </svg>
+            <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.2 }}>
+              <span style={{ color: '#fff', fontWeight: 800, fontSize: 13, fontFamily: "'Poppins', sans-serif", letterSpacing: '0.04em' }}>FlyAnyTrip</span>
+              <span style={{ color: 'rgba(255,255,255,0.75)', fontWeight: 500, fontSize: 10, fontFamily: "'Poppins', sans-serif" }}>Your sky, your journey</span>
+            </div>
+          </div>
+
         </div>
 
         {/* ── Main content area ── */}
@@ -535,14 +570,17 @@ const LandingHero = () => {
           </motion.div>
         </div>
 
-        {/* ─────────────────────────────────────────────────────
-            BOTTOM BANNER: Red Categories (68%) + Stats Card (32%)
-            Fully Translucent Glassmorphism
-        ───────────────────────────────────────────────────── */}
-        <div style={{
-          position: 'absolute', bottom: 0, left: 0, right: 0,
-          display: 'flex', height: 150, zIndex: 20,
-        }}>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────
+          BOTTOM BANNER: Red Categories (68%) + Stats Card (32%)
+          Lives BELOW the hero in normal flow — only visible on scroll
+      ───────────────────────────────────────────────────── */}
+      <div style={{
+        position: 'relative',
+        display: 'flex', height: 150, zIndex: 20,
+        width: '100%',
+      }}>
           {/* ── Left: Red categories block (Translucent Red Glass) ── */}
           <div style={{
             width: '68%',
@@ -589,8 +627,7 @@ const LandingHero = () => {
               </div>
             ))}
           </div>
-        </div>
-      </section>
+      </div>
     </>
   );
 };
